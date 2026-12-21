@@ -1,77 +1,39 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#7d5555"><meta name="description" content="Your barrel racing competition journal.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#765052">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./styles.css?v=2">
 <title>Barrel Racer Vault</title>
 </head>
 <body>
-<header class="top">
-  <div class="brand-mark">✦</div>
-  <div><div class="eyebrow">YOUR COMPETITION JOURNAL</div><h1>Barrel Racer Vault</h1><p>Every run. Every horse. Every memory.</p></div>
-</header>
-<nav class="tabs" aria-label="Main navigation">
-  <button class="tab active" data-tab="home">⌂ <span>Home</span></button>
-  <button class="tab" data-tab="log">＋ <span>Quick Log</span></button>
-  <button class="tab" data-tab="horses">♞ <span>Horses</span></button>
-  <button class="tab" data-tab="records">▤ <span>Records</span></button>
+<header class="top"><div class="brand"><span aria-hidden="true">✦</span></div><div><h1>Barrel Racer Vault</h1><p>Every run. Every horse. Every memory.</p></div></header>
+<nav aria-label="Main navigation">
+<button data-tab="home" class="active"><span>⌂</span>Home</button>
+<button data-tab="events"><span>▦</span>Events</button>
+<button data-tab="log"><span>＋</span>Quick Log</button>
+<button data-tab="horses"><span>♞</span>Horses</button>
+<button data-tab="records"><span>▤</span>Records</button>
 </nav>
 <main>
-<section id="home" class="screen active">
-  <div class="section-heading"><div><div class="eyebrow">YOUR SEASON</div><h2>Welcome back, Cowgirl.</h2></div><span class="season-pill" id="seasonLabel"></span></div>
-  <div class="stats">
-    <article class="stat"><span>Races logged</span><strong id="raceCount">0</strong></article>
-    <article class="stat"><span>Entry fees</span><strong id="feesTotal">$0.00</strong></article>
-    <article class="stat"><span>Total winnings</span><strong id="winsTotal">$0.00</strong></article>
-    <article class="stat"><span>Net earnings</span><strong id="netTotal">$0.00</strong></article>
-  </div>
-  <button class="primary big" id="homeQuick">＋ Log a run</button>
-  <div class="section-heading"><h2>Recent runs</h2><button class="text-button" data-goto="records">View all</button></div>
-  <div id="recentRuns" class="stack empty">Your competition story starts with your first run.</div>
-  <div class="tip"><b>Parking-lot promise</b><br>Log the run while it's fresh. Add the details, attach a video, and get back to your day.</div>
+<section id="home"><div class="heading"><div><h2>Welcome back, Cowgirl.</h2><p class="muted">Your season at a glance</p></div><label class="year-label">Season<select id="year" aria-label="Season"></select></label></div>
+<div class="stats" id="stats"></div><button type="button" class="primary full" data-go="log">＋ Log a run</button>
+<div class="heading"><h2>Recent runs</h2><button class="text-button" data-go="records">View all</button></div><div id="recent"></div>
 </section>
-
-<section id="log" class="screen">
-  <div class="section-heading"><div><div class="eyebrow">PARKING LOT MODE</div><h2>Quick Log</h2><p class="muted">A few taps and you're back to your day.</p></div></div>
-  <form id="runForm">
-    <label>Event name<input id="eventName" placeholder="e.g. Saturday Night Jackpot" required></label>
-    <div class="two"><label>Race date<input id="eventDate" type="date" required></label><label>Location<input id="eventLocation" placeholder="Town, State"></label></div>
-    <label>Horse<select id="runHorse"><option value="">Choose a horse</option></select></label>
-    <div class="two"><label>Class<input id="runClass" placeholder="Open 4D" required></label><label>Side pot (optional)<input id="sidePot" placeholder="Youth, Adult, etc."></label></div>
-    <div class="three"><label>Entry fee ($)<input id="entryFee" type="number" min="0" step=".01" value="0"></label><label>Draw #<input id="drawNumber" inputmode="numeric" placeholder="—"></label><label>Run time<input id="runTime" inputmode="decimal" placeholder="15.432"></label></div>
-    <div class="two"><label>Division<input id="division" placeholder="e.g. 2D"></label><label>Place<input id="placement" placeholder="e.g. 4th"></label></div>
-    <div class="two"><label>Class payout ($)<input id="payout" type="number" min="0" step=".01" value="0"></label><label>Side-pot payout ($)<input id="sidePayout" type="number" min="0" step=".01" value="0"></label></div>
-    <label>Run notes<textarea id="runNotes" rows="3" placeholder="Ground, rate, turns, what felt good, what to work on…"></textarea></label>
-    <label>Photos, videos or results<input id="mediaFiles" type="file" accept="image/*,video/*,.pdf" multiple></label>
-    <div id="mediaCount" class="muted small">No attachments selected.</div>
-    <div class="two">
-      <button type="button" class="secondary" id="voiceButton">🎙 Record voice note</button>
-      <span id="voiceStatus" class="muted small" aria-live="polite">Voice note not recorded</span>
-    </div>
-    <button class="primary big" type="submit">Save run to my vault</button>
-    <button class="text-button" type="button" id="resetRun">Clear form</button>
-  </form>
-  <div class="tip small">Your entries and attachments are saved on this device in this starter version. Keep a separate backup until cloud sync is added.</div>
-</section>
-
-<section id="horses" class="screen">
-  <div class="section-heading"><div><div class="eyebrow">YOUR TEAM</div><h2>Horse profiles</h2></div><button class="primary" id="addHorse">＋ Add horse</button></div>
-  <form id="horseForm" class="panel hidden">
-    <label>Horse name<input id="horseName" required placeholder="Registered or barn name"></label>
-    <div class="two"><label>Breed<input id="horseBreed" placeholder="Quarter Horse"></label><label>Color<input id="horseColor" placeholder="Buckskin"></label></div>
-    <label>Notes<textarea id="horseNotes" rows="2" placeholder="Pedigree, goals, reminders…"></textarea></label>
-    <div class="actions"><button class="primary" type="submit">Save horse</button><button class="secondary" type="button" id="cancelHorse">Cancel</button></div>
-  </form>
-  <div id="horseList" class="stack empty">Add your first horse to get started.</div>
-</section>
-
-<section id="records" class="screen">
-  <div class="section-heading"><div><div class="eyebrow">YOUR HISTORY</div><h2>Competition records</h2></div></div>
-  <div class="panel"><label>Search records<input id="searchRecords" placeholder="Search event, horse or class"></label><button id="exportCsv" class="secondary full">⇩ Export run ledger (CSV)</button></div>
-  <div id="allRuns" class="stack empty">No runs saved yet.</div>
-</section>
-</main>
-<footer>BARREL RACER VAULT · MADE FOR THE LOVE OF THE RUN</footer>
-<script src="app.js"></script>
+<section id="events" hidden><div class="heading"><h2>Barrel races</h2><button class="primary" id="newEvent">＋ New event</button></div><p class="muted">Log your first entry, then add horses and classes to the same event.</p><div id="eventList"></div></section>
+<section id="log" hidden><div class="heading"><div><h2 id="formTitle">Quick Log</h2><p class="muted" id="formHint">Log your run while it's fresh.</p></div><button class="text-button" id="repeatLast" type="button">Repeat last</button></div>
+<form id="runForm"><fieldset><legend>Event</legend><label>Event name<input id="event" required placeholder="Saturday Night Jackpot"></label><div class="grid"><label>Race date<input id="date" type="date" required></label><label>Location<input id="location" placeholder="Town, State"></label></div></fieldset>
+<fieldset><legend>Entry &amp; results</legend><label>Horse<select id="horseId"><option value="">Choose a horse</option></select></label><div class="grid"><label>Class<input id="className" required placeholder="Open 4D"></label><label>Added money ($)<input id="addedMoney" type="number" inputmode="decimal" min="0" step=".01" placeholder="0.00"></label><label>Class entry fee ($)<input id="fee" type="number" inputmode="decimal" min="0" step=".01" placeholder="0.00"></label><label>Draw #<input id="draw" inputmode="numeric" placeholder="25"></label><label>Run time<input id="time" inputmode="decimal" placeholder="15.432"></label><label>Division<input id="division" placeholder="2D"></label><label>Placement<input id="placement" placeholder="4th"></label><label>Class payout ($)<input id="payout" type="number" inputmode="decimal" min="0" step=".01" placeholder="0.00"></label></div><label class="check"><input id="pending" type="checkbox"> Results or payout pending</label><label>Other expenses ($)<input id="expenses" type="number" inputmode="decimal" min="0" step=".01" placeholder="0.00"></label><p class="hint">Record only expenses attributable to this entry. Added money is informational, not personal winnings.</p></fieldset>
+<fieldset><legend>Side pots</legend><div id="pots"></div><button type="button" class="secondary full" id="addPot">＋ Add side pot</button></fieldset>
+<fieldset><legend>Run notes &amp; media</legend><label>Notes<textarea id="notes" rows="4" placeholder="Ground, turns, equipment, what felt good…"></textarea></label><label>Add photos, videos or PDFs<input id="media" type="file" accept="image/*,video/*,.pdf" multiple></label><div id="existingMedia"></div><div class="actions"><button type="button" id="voice" class="secondary">🎙 Record voice note</button><span id="voiceStatus" class="muted" aria-live="polite"></span></div></fieldset>
+<div id="runPreview" class="summary" aria-live="polite"></div><div class="actions save-actions"><button class="primary full" type="submit" value="save" id="saveRun">Save run</button><button class="secondary full" type="submit" value="another" id="saveAnother">Save + another entry</button><button type="button" class="text-button full" id="cancel">Cancel / clear</button></div>
+<p class="hint">Saved on this device. Keep original media and export backups regularly.</p></form></section>
+<section id="horses" hidden><div class="heading"><h2>Your horses</h2><button class="primary" id="addHorse">＋ Add horse</button></div><form id="horseForm" class="panel" hidden><h3 id="horseTitle">New horse</h3><label>Name<input id="horseName" required placeholder="Barn or registered name"></label><div class="grid"><label>Breed<input id="breed" placeholder="Quarter Horse"></label><label>Color<input id="color" placeholder="Buckskin"></label></div><label>Notes<textarea id="horseNotes" rows="3"></textarea></label><div class="actions"><button class="primary" type="submit">Save horse</button><button class="secondary" type="button" id="cancelHorse">Cancel</button></div></form><div id="horseList"></div></section>
+<section id="records" hidden><h2>Competition records</h2><div class="panel"><label>Search<input id="search" placeholder="Event, horse or class"></label><label class="check"><input id="pendingOnly" type="checkbox"> Show pending results only</label><button type="button" id="csv" class="secondary full">⇩ Export financial ledger (CSV)</button></div><div id="recordsList"></div></section>
+</main><footer>BARREL RACER VAULT · VERSION 2<br>Local storage · No cloud sync yet</footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script src="./app.js?v=2"></script>
 </body></html>

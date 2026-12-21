@@ -1,10 +1,1 @@
-{
-  "name": "Barrel Racer Vault",
-  "short_name": "Barrel Vault",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#fbf7f3",
-  "theme_color": "#7d5555",
-  "description": "Your barrel racing competition journal.",
-  "icons": []
-}
+{"name":"Barrel Racer Vault","short_name":"Barrel Vault","start_url":"./","scope":"./","display":"standalone","background_color":"#fbf7f3","theme_color":"#765052","description":"Your barrel racing competition journal."}
