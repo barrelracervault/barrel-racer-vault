@@ -1,30 +1,39 @@
-# Barrel Racer Vault — Version 3
+# Barrel Racer Vault — Version 4
 
-## Update from an iPhone
+## Before updating, back up Version 3
 
-1. In Version 2, export the CSV from Records and keep your original media as a safety precaution. Version 2 does not have a full backup function.
-2. Download and unzip the Version 3 ZIP in the Files app.
-3. Open https://github.com/barrelracervault/barrel-racer-vault in Safari. Make sure you are on main at the root of the repository.
-4. Tap Add file > Upload files. Select all eight files in the extracted folder: app.js, index.html, styles.css, sw.js, manifest.webmanifest, README.md, icon-192.png and icon-512.png. Upload the individual files, not the enclosing folder or ZIP.
-5. Commit directly to main, using the message "Barrel Racer Vault Version 3". Wait for Pages to publish.
-6. Close other copies of Barrel Racer Vault (including browser tabs and the Home Screen app). Reopen the same app/site with internet access. The footer should say VERSION 3. Close and reopen once more if a cached older version appears. Do not remove the installed Home Screen app or clear Safari website data.
-7. In Records > Backup & restore, download a full private backup after confirming that your records are present. Save it in Files/iCloud Drive, not your public GitHub repository.
+On the iPhone where you have your current records, open **Records > Backup & restore > Download full backup**. Save the JSON backup in a private Files location and export the season CSV too. The old V3 backup and CSV are not encrypted; do not upload them to GitHub. Keep originals of important documents/videos. Do not clear Safari data or remove the Home Screen app.
 
-## What's new
+## Update on iPhone
 
-- The competition season selector defaults to the current calendar year, lists recorded years, and offers All years. It controls the dashboard, horse stats, competition records, Events list and CSV. Existing event cards show the whole multi-day event even if it crosses a year boundary; event-wide expenses are assigned to the event's start year. The dashboard counts events with at least one logged run. Upcoming events and expired or due care reminders are visible regardless of the selected year.
-- New Event has its own form and saves independently of Quick Log. Add dates, arena, location, producer, added money, entry deadline/status, shared expenses, flyers and notes. Edit event details later, and log multiple horse/class entries under it. Quick Log can also select a saved event or create one from manually typed details.
-- The month calendar highlights all race days in each date range. Tap a day to see its races and open the event or flyer. All months are navigable and calendar display is independent of the season filter.
-- Horse profiles support photos, registered names, registration numbers, pedigree, birth year, sex and status. Tap View profile for the selected year's results, placements, earnings, numerical best/average times and run history. Care records support documents, vet visits, farrier/shoeing, injections, dental, equipment and other items, with cost, provider, notes and due dates. Reminders appear in the app when due within 30 days or overdue. Clear/reopen them as appropriate. This is not a system push notification feature.
-- Version 2's editing, pending payouts, side-pot line items, attachments, voice recordings, Repeat last, Save + another, text draft, and offline app shell are retained.
-- Export the selected season's CSV, or select All years for a full financial ledger. Shared event expenses have their own row so they are not duplicated for each horse. Added money is informational, not earned income. Horse financial figures include only attributable entry costs and winnings, not unallocated event-wide costs or horse-care costs. Horse-care costs are reported separately. Times across arenas are not directly comparable; recorded numeric times exclude nonnumeric outcomes.
-- Full backup export includes all saved years, horse profiles, events, care records and local attachment and voice blobs in a JSON file. The import adds missing IDs only, retaining existing versions of matching records. Backup creation needs enough memory; very large videos can make it fail. Save backups privately, as they can include sensitive documents. The CSV does not include media. A backup includes saved records, not drafts. Do not upload actual backup files or records to the public GitHub repository.
-- A custom horseshoe BRV icon appears in the app and is provided for web-app installation. iOS may retain the prior Home Screen icon on an already installed app; do not remove the app merely to change the icon.
+1. Download the Version 4 ZIP and tap it in the Files app to extract it.
+2. In Safari, open https://github.com/barrelracervault/barrel-racer-vault and go to the root of `main`.
+3. Choose **Add file > Upload files**. Select all eight extracted files — `app.js`, `index.html`, `styles.css`, `sw.js`, `manifest.webmanifest`, `README.md`, `icon-192.png`, and `icon-512.png`. Upload the files themselves, not the containing folder or ZIP.
+4. Commit directly to `main`, with a message such as "Barrel Racer Vault Version 4". Wait for Pages to publish.
+5. Close all other copies of the site, including old Safari tabs and Home Screen copies. Open the same app with internet access. It should show **Secure your vault**. If still on V3, close and reopen after the Pages deployment finishes; do not clear data.
+6. Choose a strong, unique password (at least 12 characters), confirm it and acknowledge the recovery warning. Save the password securely. Keep the app open during encryption of existing records. Verify your horses, events, runs, documents and media after it opens. The footer says VERSION 4.
+7. In Records > Backup & restore, download an encrypted backup. Keep it somewhere private and keep the original V3 safety backup until you've verified the update.
 
-## Data continuity and limitations
+## New race-day tools
 
-Version 3 upgrades the existing IndexedDB from version 1 to version 2, adds events and care object stores, and links old runs to an independent event grouped by their existing event name, race date and location. It does not intentionally erase existing records, profiles, files or notes. Old side-pot amounts still use the Version 2 legacy interpretation. Review the migrated events: past multi-day events with separate dates remain separate event groups unless manually reassigned. You can edit a run and choose a different saved event if its date lies within the event date range.
+- The dashboard focuses on runs, events, winnings and checks won. Detailed fees, expenses and net remain on Records, Events and horse profiles.
+- One physical run can contain multiple carryover classes and side-pot payouts. Each has its own fee, division, placement and payout; the run has one time and its own media. Scratched and turnout logs are excluded from actual run counts; older logs without a recorded status remain counted and are not labeled clean. Use Save + another run only for another physical run.
+- Set a run status without typing notes. Edit a previous run to add a payout, update a status or save media.
+- Save Facebook, SaddleBook, online entry and results links on an event. Open links in a separate browser tab.
+- The race date/location form stacks on narrow screens, and date inputs have width constraints for iOS.
+- Each event's packing checklist starts from a reusable customizable template. Checked items remain visible with a strikethrough. Change the list, save a new template, or add template items to an existing list while retaining matching check marks. The template is not linked to events already created.
+- Open a horse's profile to see document/care status at a glance. Overdue dates are red, due-soon dates are highlighted, and dates not logged or without a reminder are distinguished. For care records, select no reminder, a specific date, or a number of days/weeks/months/years after the completed date. Month/year calculations clamp to the last valid day if needed. Log completion from a recurring record to create a new dated record and mark the old reminder completed. Verify expiration dates against the actual papers and applicable requirements; an app status is not proof of compliance.
+- Use the arena dropdown under competition history for that horse's previous runs across years at the selected named arena/location, including their media. Fastest clean time uses only explicitly clean runs. Without an arena name, location is used and can group multiple arenas in one town.
+- Tap View on a saved photo, video or PDF for a larger viewer. Images have zoom controls and swipe navigation. PDF display and media support depend on the iPhone's browser/codecs; a separate PDF viewer or saving to Files is available when needed.
 
-This is a local-first prototype on the same origin and installation. It has no secure cloud account, cloud synchronization, automated remote backups, payments or native App Store delivery. The full backup is manual; browser storage can be removed, especially if site data is cleared. Do not revert to Version 2 code after database upgrade; it expects an older database version. Saved photo/video/audio previews and recording depend on device codecs, permissions and storage capacity. Unsaved attachments/voice recordings are not persisted in the text draft.
+## Privacy and recovery
 
-Serve locally using HTTP on localhost or deploy over HTTPS, rather than opening index.html directly. Service workers cache the Version 3 app shell after a successful online load; offline data is held in IndexedDB.
+Version 4 migrates the existing IndexedDB stores to encrypted records, including documents, media, preferences and Quick Log text drafts, after successful password setup. It uses browser Web Crypto AES-256-GCM, a random 96-bit IV per encryption, a random salt and PBKDF2-HMAC-SHA-256 with 600,000 iterations. The password is not saved by the app; the key is held in memory while unlocked. Record IDs, encryption metadata and approximate sizes remain visible. The old plaintext draft is removed after a successful migration; prior unencrypted backups or device/browser storage remnants are not securely erased.
+
+The vault locks manually and after approximately five minutes of inactivity while the app runs (if a save or recording is still finishing, locking waits). On returning from background, it checks the timeout again. Quick Log text drafts are preserved, but save your forms and unsaved attachments/voice notes before locking. No password reset, recovery service, cloud sync, or multi-device account is available.
+
+The encrypted JSON backup uses the password in effect when it was created. Restore accepts V4 backups with the correct password and V3 plaintext backups; missing IDs are added without overwriting existing IDs. Configure a new vault on a new device before restoring. If you need the exact earlier state, restore onto a fresh installation rather than importing on top of edited records. The financial CSV is deliberately plaintext. Do not upload private records or backups to the public repository.
+
+This is a local-first prototype, not an independently audited secure document service. The public app source code is separate from your local private records, but a compromised hosting account or future malicious application update, an unlocked or compromised device, weak passwords, browser storage clearing, or memory/storage limits can compromise access or confidentiality. Protect the GitHub account with MFA and keep private originals and backups. Very large media may exceed browser memory or storage. No native scheduled notifications or App Store release yet. Service workers cache only the app shell; browser storage is still subject to eviction. Do not revert to V3 after the database upgrade.
+
+Serve over HTTPS or localhost (rather than opening index.html directly). 

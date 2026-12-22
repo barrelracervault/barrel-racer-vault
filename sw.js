@@ -1,5 +1,5 @@
-const CACHE='brv-shell-v3.1';
-const FILES=['./','./index.html','./styles.css?v=3','./app.js?v=3','./manifest.webmanifest?v=3','./icon-192.png','./icon-512.png'];
+const CACHE='brv-shell-v4.1';
+const FILES=['./','./index.html','./styles.css?v=4','./app.js?v=4','./manifest.webmanifest?v=4','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('brv-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
